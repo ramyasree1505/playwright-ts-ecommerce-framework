@@ -29,8 +29,10 @@ export class HomePage {
   }
 
   async addToCartByProductName(productName: string) {
-    await this.locators.productName.filter({ hasText: productName }).first().waitFor({ state: 'visible' });
-    await this.locators.productName.filter({ hasText: productName }).getByRole('button', { name: ' Add To Cart' }).click();
+    const product = this.locators.productName.
+      filter({ has: this.locators.productNameExact.getByRole('heading', { name: productName, exact: true }) });
+    await expect(product).toHaveCount(1);
+    await product.getByRole('button', { name: ' Add To Cart' }).click();
     await expect(this.locators.successToast).toContainText('Product Added To Cart');
   }
 
