@@ -18,6 +18,6 @@ export class LoginPageLocators {
     this.errorMessage = page.locator('[class*=\"error\"], [class*=\"alert-danger\"]');
     this.emailErrorMessage = page.locator('div[class*=\"form-group\"]:has(input[type=\"email\"]) ~ div[class*=\"error\"]');
     this.passwordErrorMessage = page.locator('div[class*=\"form-group\"]:has(input[type=\"password\"]) ~ div[class*=\"error\"]');
-    this.loginTitle = page.locator('h1, h2, .login-title');
+    this.loginTitle = page.getByText('Log in', { exact: true });
   }
 }

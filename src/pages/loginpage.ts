@@ -6,6 +6,7 @@ export class LoginPage {
   readonly page: Page;
   readonly locators: LoginPageLocators;
   readonly loginForm: Locator;
+  readonly loginTitle: Locator;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
@@ -15,6 +16,7 @@ export class LoginPage {
     this.page = page;
     this.locators = new LoginPageLocators(page);
     this.loginForm = this.locators.loginForm;
+    this.loginTitle = this.locators.loginTitle;
     this.emailInput = this.locators.emailInput;
     this.passwordInput = this.locators.passwordInput;
     this.loginButton = this.locators.loginButton;
@@ -50,5 +52,9 @@ export class LoginPage {
 
   async getErrorMessage(): Promise<string> {
     return (await this.errorMessage.textContent()) || '';
+  }
+
+  async checkLoginTitleVisible(): Promise<boolean> {
+    return await this.loginTitle.isVisible();
   }
 }
