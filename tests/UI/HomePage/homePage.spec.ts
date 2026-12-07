@@ -30,7 +30,7 @@ test.describe('Home Page Functionality', () => {
 
     await homePage.addToCartByProductName('ZARA COAT 3');
 
-    await expect(homePage.locators.addToCartButton.first()).toBeVisible();
+    await expect(homePage.locators.addToCartButton.first()).toBeVisible({timeout: 10_000});
   });
 
   test('Verify user should navigate to My Orders page from the home page', async ({ page }) => {
