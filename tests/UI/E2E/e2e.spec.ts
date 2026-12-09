@@ -7,7 +7,7 @@ import { CartPage } from '../../../src/pages/CartPage';
 import { orderSummaryTestData } from '../../../src/testData/OrderSummary.testdata';
 import { OrdersPage } from '../../../src/pages/OrdersPage';
 
-test.describe('End to End Ecommerce Flow', () => {
+test.describe('End to End Ecommerce Flow', {tag: '@e2e' },() => {
   test('Verify the complete purchase flow from product addition to order confirmation', async ({ page, loginPage }) => {
     const homePage = new HomePage(loginPage.page);
     const cartPage = new CartPage(page);
@@ -16,7 +16,8 @@ test.describe('End to End Ecommerce Flow', () => {
     
     await homePage.verifyHomePageHeader();
     await homePage.addToCartByProductName(productsTestData.productZara);
-
+    await homePage.verifyToastMessage();
+    
     // Navigate to Cart Page and verify the product is added
     await homePage.navigateToCartPage();
     await cartPage.verifyCartPage();

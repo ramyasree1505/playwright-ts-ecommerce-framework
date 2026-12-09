@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Page, type Locator , expect} from '@playwright/test';
 import { LoginPageLocators } from '../locators/login.locators';
 
 export class LoginPage {
@@ -6,19 +6,25 @@ export class LoginPage {
   readonly page: Page;
   readonly locators: LoginPageLocators;
   readonly loginForm: Locator;
+  readonly loginTitle: Locator;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
+  readonly emailRequired: Locator;  
+  readonly passwordRequired: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.locators = new LoginPageLocators(page);
     this.loginForm = this.locators.loginForm;
+    this.loginTitle = this.locators.loginTitle;
     this.emailInput = this.locators.emailInput;
     this.passwordInput = this.locators.passwordInput;
     this.loginButton = this.locators.loginButton;
     this.errorMessage = this.locators.errorMessage;
+    this.emailRequired = this.locators.EmailRequired;
+    this.passwordRequired = this.locators.PasswordRequired;
   }
 
   async goto() {
@@ -50,5 +56,9 @@ export class LoginPage {
 
   async getErrorMessage(): Promise<string> {
     return (await this.errorMessage.textContent()) || '';
+  }
+
+  async checkLoginTitleVisible(): Promise<boolean> {
+    return await this.loginTitle.isVisible();
   }
 }

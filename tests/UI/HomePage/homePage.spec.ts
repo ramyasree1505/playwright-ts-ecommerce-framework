@@ -8,7 +8,7 @@ test.describe('Home Page Functionality', () => {
     homePage = new HomePage(loginPage.page);
   });
 
-  test('Verify user should display the home page header and products after login', async () => {
+  test('Verify user should display the home page header and products after login',{tag: '@smoke'}, async () => {
     await homePage.verifyHomePageHeader();
 
     const numberOfProducts = await homePage.getNumberOfProductsAvailable();
