@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Page, type Locator , expect} from '@playwright/test';
 import { LoginPageLocators } from '../locators/login.locators';
 
 export class LoginPage {
@@ -11,6 +11,8 @@ export class LoginPage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
+  readonly emailRequired: Locator;  
+  readonly passwordRequired: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,6 +23,8 @@ export class LoginPage {
     this.passwordInput = this.locators.passwordInput;
     this.loginButton = this.locators.loginButton;
     this.errorMessage = this.locators.errorMessage;
+    this.emailRequired = this.locators.EmailRequired;
+    this.passwordRequired = this.locators.PasswordRequired;
   }
 
   async goto() {

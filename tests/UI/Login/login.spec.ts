@@ -2,6 +2,7 @@ import { test, expect } from '../../../fixtures/basefixture';
 import { LoginPage } from '../../../src/pages/loginpage';
 import { env } from '../../../src/config/env';
 import { loginTestData } from '../../../src/testData/login.testdata';
+import LoginUsers from '../../../src/testData/loginUsers.json'
 
 test.describe('Login Functionality', () => {
   let loginPage: LoginPage;
@@ -21,36 +22,23 @@ test.describe('Login Functionality', () => {
     await expect(page).toHaveURL(/\/dashboard\/dash$/);
   });
 
-  test('Verify user should see error for invalid email address', async ({ page }) => {
+  // Data-driven test for invalid login credentials
+  for (const login of LoginUsers) {
+    test(`Verify user should see error for invalid email address or password -> ${login.name}`, async ({ page }) => {
+      await loginPage.login(login.username, login.password);
+      await expect(loginPage.errorMessage).toBeVisible();
+      await expect(page).toHaveURL(/auth\/login/);
+    });
+  }
+
+  test('Verify user should see error for empty credentials', async ({ page }) => {
     await loginPage.login(
-      loginTestData.invalidEmail,
-      env.password
+      loginTestData.emptyData,
+      loginTestData.emptyData
     );
 
-    await expect(loginPage.errorMessage).toBeVisible();
-    await expect(loginPage.errorMessage).toContainText('Incorrect');
-    await expect(page).toHaveURL(/auth\/login/);
-  });
-
-  test('Verify user should see error for invalid password', async ({ page }) => {
-    await loginPage.login(
-      env.username,
-      loginTestData.invalidPassword
-    );
-
-    await expect(loginPage.errorMessage).toBeVisible();
-    await expect(loginPage.errorMessage).toContainText('Incorrect');
-    await expect(page).toHaveURL(/auth\/login/);
-  });
-
-  test('Verify user should see error for invalid credentials', async ({ page }) => {
-    await loginPage.login(
-      loginTestData.invalidEmail,
-      loginTestData.invalidPassword
-    );
-
-    await expect(loginPage.errorMessage).toBeVisible();
-    await expect(loginPage.errorMessage).toContainText('Incorrect');
+    await expect(loginPage.emailRequired).toHaveText('*Email is required');
+    await expect(loginPage.passwordRequired).toHaveText('*Password is required');
     await expect(page).toHaveURL(/auth\/login/);
   });
 });

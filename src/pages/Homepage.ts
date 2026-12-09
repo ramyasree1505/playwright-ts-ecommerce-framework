@@ -33,6 +33,9 @@ export class HomePage {
       filter({ has: this.locators.productNameExact.getByRole('heading', { name: productName, exact: true }) });
     await expect(product).toHaveCount(1);
     await product.getByRole('button', { name: ' Add To Cart' }).click();
+  }
+
+  async verifyToastMessage() {
     await expect(this.locators.successToast).toContainText('Product Added To Cart');
   }
 

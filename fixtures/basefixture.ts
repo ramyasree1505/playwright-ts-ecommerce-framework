@@ -3,18 +3,15 @@ import { expect } from '@playwright/test';
 import { LoginPage } from '../src/pages/loginpage';
 import { env } from '../src/config/env';
 
-type FixtureBase = {
-    loginPage: LoginPage;
-};
-
 // Define the base fixture with the necessary setup and teardown logic.
-export const test = base.extend<FixtureBase>({
+export const test = base.extend<{ loginPage: LoginPage }>({
     loginPage: async ({ page }, use) => {
 
         // Initialize the LoginPage with the provided page object.
         const loginPage = new LoginPage(page);
+
+        // Navigate to the login page and perform login using credentials from the env configuration.
         await page.goto('/client/#/auth/login');
-        // await loginPage.goto();
         await loginPage.login(env.username,env.password);
         await expect(page).toHaveURL(/\/dashboard\/dash$/);
         

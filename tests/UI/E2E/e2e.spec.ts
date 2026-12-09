@@ -16,7 +16,8 @@ test.describe('End to End Ecommerce Flow', {tag: '@e2e' },() => {
     
     await homePage.verifyHomePageHeader();
     await homePage.addToCartByProductName(productsTestData.productZara);
-
+    await homePage.verifyToastMessage();
+    
     // Navigate to Cart Page and verify the product is added
     await homePage.navigateToCartPage();
     await cartPage.verifyCartPage();
