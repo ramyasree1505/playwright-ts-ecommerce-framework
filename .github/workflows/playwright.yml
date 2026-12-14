@@ -65,37 +65,31 @@ jobs:
             --workers=2
 
       - name: Generate Allure Report
-        if: always()
+        if: ${{ !cancelled()}}
         run: |
           if [ -d allure-results ] && [ "$(find allure-results -type f | wc -l)" -gt 0 ]; then
-            npx allure generate allure-results --clean -o allure-report
+            npx allure generate allure-results --single-file --clean -o allure-report
           else
             echo "No Allure results found."
           fi
 
       - name: Upload Playwright HTML Report
-        if: always()
+        if: ${{ !cancelled()}}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-html-report
           path: playwright-report/
-          retention-days: 14
-          if-no-files-found: ignore
 
       - name: Upload Allure HTML Report
-        if: always()
+        if: ${{ !cancelled()}}
         uses: actions/upload-artifact@v4
         with:
           name: allure-report
           path: allure-report/
-          retention-days: 14
-          if-no-files-found: ignore
 
       - name: Upload Test Evidence
-        if: always()
+        if: ${{ !cancelled()}}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-test-evidence
           path: test-results/
-          retention-days: 14
-          if-no-files-found: ignore
