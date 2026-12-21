@@ -28,7 +28,7 @@ test.describe('Home Page Functionality', () => {
   test('Verify user should add a specific product to the cart', async () => {
     await homePage.verifyHomePageHeader();
 
-    await homePage.addToCartByProductName('ZARA COAT 3');
+    await homePage.addToCartByProductName('ZARA COAT');
 
     await expect(homePage.locators.addToCartButton.first()).toBeVisible({timeout: 10_000});
   });
