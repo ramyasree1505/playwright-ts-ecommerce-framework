@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   test:
-    name: Playwright Tests
+    name: Playwright Tests in Docker
 
     environment:
       name: ${{ github.event.inputs.environment || 'qa' }}
@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 30
 
     env:
-      CI: true
+      CI: "true"
       TEST_ENV: ${{ github.event.inputs.environment || 'qa' }}
       RETRIES: 2
       PARALLEL_THREAD: 2
@@ -44,47 +44,71 @@ jobs:
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
 
     steps:
+      # 1. Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # 2. Setup NodeJS for Allure report generation
       - name: Setup NodeJS
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
+      # 3. Install dependencies for Allure report generation
       - name: Install Dependencies
         run: npm ci
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
-
-      - name: Run Playwright Tests
+      # 4. Build Docker image
+      - name: Build Playwright Docker Image
         run: |
-          npx playwright test \
-            --config=playwright.config.ts \
-            --workers=2
+          docker build \
+            -t playwright-ts-ecommerce:${{ github.sha }} .
 
+      # 5. Execute Playwright tests inside Docker
+      - name: Run Playwright Tests in Docker
+        run: |
+          mkdir -p playwright-report test-results allure-results
+
+          docker run --rm \
+            -e CI \
+            -e TEST_ENV \
+            -e RETRIES \
+            -e PARALLEL_THREAD \
+            -e BASE_URL \
+            -e API_URL \
+            -e TIMEOUT \
+            -e APP_USERNAME \
+            -e APP_PASSWORD \
+            -v "$GITHUB_WORKSPACE/playwright-report:/app/playwright-report" \
+            -v "$GITHUB_WORKSPACE/test-results:/app/test-results" \
+            -v "$GITHUB_WORKSPACE/allure-results:/app/allure-results" \
+            playwright-ts-ecommerce:${{ github.sha }}
+
+      # 6. Generate Allure HTML report
       - name: Generate Allure Report
-        if: ${{ !cancelled()}}
+        if: ${{ !cancelled() }}
         run: npx allure generate allure-results --clean -o allure-report
 
+      # 7. Upload Playwright HTML report
       - name: Upload Playwright HTML Report
-        if: ${{ !cancelled()}}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-html-report
           path: playwright-report/
 
+      # 8. Upload Allure HTML report
       - name: Upload Allure HTML Report
-        if: ${{ !cancelled()}}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: allure-report
           path: allure-report/
 
+      # 9. Upload test evidence
       - name: Upload Test Evidence
-        if: ${{ !cancelled()}}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-test-evidence
