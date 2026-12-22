@@ -51,7 +51,7 @@ export class ApiUtils {
  
     async getToken(): Promise<string> {
         const loginResponse = await this.apiContext.post(
-            'https://rahulshettyacademy.com/api/ecom/auth/login',
+            env.API_URL,
             {
                 data: this.loginPayLoad
             }
