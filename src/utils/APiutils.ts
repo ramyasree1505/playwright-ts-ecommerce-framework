@@ -1,5 +1,5 @@
 import { APIRequestContext } from '@playwright/test';
-import { expect } from '@playwright/test';
+import { env } from "../config/env";
 
 // Interface for Login Payload
 interface LoginPayload {
@@ -49,18 +49,34 @@ export class ApiUtils {
         this.productsPayload = productsPayload;
     }
  
-    async getToken(): Promise<string>  {
-        const loginResponse = await this.apiContext.post("https://rahulshettyacademy.com/api/ecom/auth/login", {
-            data: this.loginPayLoad
-        }); // 200, 201
-        // Verify API status
-        expect(loginResponse.ok()).toBeTruthy();
-        const loginResponseJson = await loginResponse.json();
-        const token: string = loginResponseJson.token;
-        console.log(loginResponseJson);
+    async getToken(): Promise<string> {
+        const loginResponse = await this.apiContext.post(
+            env.API_URL,
+            {
+                data: this.loginPayLoad
+            }
+        );
+
+        const responseBody = await loginResponse.json().catch(() => ({}));
+
+        if (!loginResponse.ok()) {
+            throw new Error(
+                `Login API failed.
+                Status: ${loginResponse.status()}
+                Status text: ${loginResponse.statusText()}
+                Message: ${responseBody.message || responseBody.error || 'No error message returned'}`
+            );
+        }
+
+        const token: string = responseBody.token;
+
+        if (!token) {
+            throw new Error('Login API succeeded, but token was missing.');
+        }
+
         return token;
-    }
- 
+    } 
+
     async getProductIds(productsPayload: ProductsPayload): Promise<string>  {
         const response: GetProductResponse = {
             token: '',

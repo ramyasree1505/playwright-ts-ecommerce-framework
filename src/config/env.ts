@@ -10,17 +10,9 @@ if (!process.env.CI) {
     '../../config/.env.' + environment
   );
 
-  console.log('Loading env from:', envPath);
-
   dotenv.config({
     path: envPath
   });
-
-  console.log('USERNAME:', process.env.USERNAME);
-  console.log(
-    'PASSWORD exists:',
-    !!process.env.PASSWORD
-  );
 }
 
 const parseNumber = (
@@ -39,11 +31,12 @@ class Environment {
       process.env.PARALLEL_THREAD,
       2
     );
-  readonly timeout = parseNumber(process.env.Timeout, 30000);
+  readonly timeout = parseNumber(process.env.TIMEOUT, 30000);
   readonly retries = parseNumber(process.env.RETRIES, 0);
   readonly baseURL = process.env.BASE_URL!;
-  readonly username = process.env.USERNAME!;
-  readonly password = process.env.PASSWORD!;
+  readonly API_URL = process.env.API_URL!;
+  readonly username = process.env.APP_USERNAME!;
+  readonly password = process.env.APP_PASSWORD!;
   readonly browser = process.env.BROWSER || 'chromium';
 }
 

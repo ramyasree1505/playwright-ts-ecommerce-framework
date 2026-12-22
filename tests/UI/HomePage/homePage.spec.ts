@@ -1,3 +1,4 @@
+import { title } from 'process';
 import { test, expect } from '../../../fixtures/basefixture';
 import { HomePage } from '../../../src/pages/Homepage';
 
@@ -15,7 +16,7 @@ test.describe('Home Page Functionality', () => {
     expect(numberOfProducts).toBeGreaterThan(0);
   });
 
-  test('Verify user should show product cards with add to cart actions', async () => {
+  test('Verify user should show product cards with add to cart actions',{annotation: {type: 'issue', description:'Jira id'}}, async () => {
     await homePage.verifyHomePageHeader();
 
     const productCount = await homePage.getNumberOfProductsAvailable();
@@ -25,7 +26,7 @@ test.describe('Home Page Functionality', () => {
     await expect(homePage.locators.addToCartButton.first()).toBeVisible();
   });
 
-  test('Verify user should add a specific product to the cart', async () => {
+  test('Verify user should add a specific product to the cart',{ annotation:{type:'Jira Ticket', description: 'ID number'}}, async () => {
     await homePage.verifyHomePageHeader();
 
     await homePage.addToCartByProductName('ZARA COAT 3');

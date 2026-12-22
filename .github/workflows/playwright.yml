@@ -38,9 +38,10 @@ jobs:
       RETRIES: 2
       PARALLEL_THREAD: 2
       BASE_URL: ${{ vars.BASE_URL }}
+      API_URL: ${{ vars.API_URL }}
       TIMEOUT: 30000
-      USERNAME: ${{ secrets.USERNAME }}
-      PASSWORD: ${{ secrets.PASSWORD }}
+      USERNAME: ${{ secrets.APP_USERNAME }}
+      PASSWORD: ${{ secrets.APP_PASSWORD }}
 
     steps:
       - name: Checkout Repository

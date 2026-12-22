@@ -45,6 +45,7 @@ export class LoginPage {
 
   async login(email: string, password: string) {
     await this.enterEmail(email);
+    console.log(email);
     await this.enterPassword(password);
     await this.clickLoginButton();
   }
