@@ -40,9 +40,9 @@ jobs:
           TEST_ENV: qa
           BASE_URL: ${{ vars.BASE_URL }}
           API_URL: ${{ vars.API_URL }}
-          USERNAME: ${{ secrets.APP_USERNAME }}
-          PASSWORD: ${{ secrets.APP_PASSWORD }}
-          Timeout: 30000
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          TIMEOUT: 30000
 
         run: npx playwright test --project=${{ matrix.browser }} --workers=2
 
